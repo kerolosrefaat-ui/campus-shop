@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Campus Shop | Management Dashboard</title><link rel="stylesheet" href="style.css">
+</head>
+<body>
+<aside class="sidebar">
+  <div class="brand"><span class="brand-icon">▦</span><div><b>Campus Shop</b><small>Management System</small></div></div>
+  <nav>
+    <button class="nav-link active" data-page="dashboard">▦ <span>Dashboard</span></button>
+    <button class="nav-link" data-page="products">□ <span>Products & Stock</span></button>
+    <button class="nav-link" data-page="sales">↗ <span>Sales</span></button>
+    <button class="nav-link" data-page="reports">▤ <span>Reports</span></button>
+  </nav>
+  <div class="sidebar-foot">University Project<br><small>Version 1.0 · Demo data</small></div>
+</aside>
+<main class="main">
+<header class="topbar"><div><p class="eyebrow">CAMPUS RETAIL MANAGEMENT</p><h1 id="page-title">Dashboard</h1></div><div class="top-actions"><span class="today" id="today"></span><button class="primary" id="quick-sale">＋ New sale</button></div></header>
+<section id="dashboard" class="page active">
+  <div class="welcome"><div><h2>Good day, Shop Manager 👋</h2><p>Here’s what’s happening at your campus shop.</p></div><span class="live-pill">● Demo environment</span></div>
+  <div class="stats">
+    <article class="stat"><span>Total revenue</span><strong id="stat-revenue">EGP 0</strong><small>Recorded sales</small></article>
+    <article class="stat"><span>Estimated profit</span><strong id="stat-profit">EGP 0</strong><small>Sales less product cost</small></article>
+    <article class="stat"><span>Products in catalogue</span><strong id="stat-products">0</strong><small>Unique product types</small></article>
+    <article class="stat warning"><span>Low-stock products</span><strong id="stat-low">0</strong><small>At or below reorder level</small></article>
+  </div>
+  <div class="two-col">
+    <article class="panel"><div class="panel-head"><div><h3>Sales overview</h3><p>Revenue by day · last 7 days</p></div><span class="tag">EGP</span></div><div id="sales-chart" class="bar-chart"></div></article>
+    <article class="panel"><div class="panel-head"><div><h3>Stock health</h3><p>Current inventory distribution</p></div></div><div id="stock-breakdown" class="stock-breakdown"></div><div class="legend"><span><i class="dot green"></i>Healthy</span><span><i class="dot amber"></i>Low stock</span><span><i class="dot red"></i>Out of stock</span></div></article>
+  </div>
+  <article class="panel"><div class="panel-head"><div><h3>Restock attention</h3><p>Products that may need replenishment</p></div><button class="text-btn" data-goto="products">View inventory →</button></div><div class="table-wrap"><table><thead><tr><th>Product</th><th>Category</th><th>Quantity</th><th>Reorder level</th><th>Status</th></tr></thead><tbody id="low-stock-table"></tbody></table></div></article>
+</section>
+<section id="products" class="page">
+  <div class="section-toolbar"><div><h2>Products & stock</h2><p>Manage your product catalogue and inventory levels.</p></div><button class="primary" id="add-product">＋ Add product</button></div>
+  <div class="filters"><input id="product-search" placeholder="Search products…" aria-label="Search products"><select id="category-filter"><option value="">All categories</option><option>Food & Drinks</option><option>Stationery</option><option>Accessories</option><option>Other</option></select></div>
+  <article class="panel"><div class="table-wrap"><table><thead><tr><th>Product</th><th>Category</th><th>Selling price</th><th>Unit cost</th><th>In stock</th><th>Status</th><th>Actions</th></tr></thead><tbody id="products-table"></tbody></table></div></article>
+</section>
+<section id="sales" class="page">
+  <div class="section-toolbar"><div><h2>Sales transactions</h2><p>Record sales and review transaction history.</p></div><button class="primary" id="add-sale">＋ Record sale</button></div>
+  <article class="panel"><div class="table-wrap"><table><thead><tr><th>Sale ID</th><th>Date & time</th><th>Product</th><th>Quantity</th><th>Unit price</th><th>Total</th><th>Profit</th></tr></thead><tbody id="sales-table"></tbody></table></div></article>
+</section>
+<section id="reports" class="page">
+  <div class="section-toolbar"><div><h2>Reports & insights</h2><p>A quick summary of shop performance.</p></div><button class="secondary" id="export-csv">↓ Export sales CSV</button></div>
+  <div class="stats report-stats"><article class="stat"><span>Units sold</span><strong id="report-units">0</strong></article><article class="stat"><span>Transactions</span><strong id="report-count">0</strong></article><article class="stat"><span>Average sale</span><strong id="report-average">EGP 0</strong></article><article class="stat"><span>Inventory value</span><strong id="report-stock-value">EGP 0</strong></article></div>
+  <article class="panel"><h3>Management recommendations</h3><ul id="recommendations" class="recommendations"></ul></article>
+  <p class="notice">Reports are calculated from the data currently stored in this browser. Export regularly to keep a backup.</p>
+</section>
+</main>
+<dialog id="product-dialog"><form method="dialog" id="product-form"><div class="dialog-head"><div><h2 id="product-dialog-title">Add product</h2><p>Enter the product details below.</p></div><button type="button" class="close" data-close="product-dialog">×</button></div><input type="hidden" id="edit-id"><label>Product name<input id="p-name" required maxlength="60"></label><div class="form-grid"><label>Category<select id="p-category"><option>Food & Drinks</option><option>Stationery</option><option>Accessories</option><option>Other</option></select></label><label>Quantity<input id="p-qty" type="number" min="0" step="1" required></label><label>Selling price (EGP)<input id="p-price" type="number" min="0.01" step="0.01" required></label><label>Unit cost (EGP)<input id="p-cost" type="number" min="0" step="0.01" required></label><label>Reorder level<input id="p-reorder" type="number" min="0" step="1" value="5" required></label></div><div class="dialog-actions"><button type="button" class="secondary" data-close="product-dialog">Cancel</button><button class="primary" type="submit">Save product</button></div></form></dialog>
+<dialog id="sale-dialog"><form method="dialog" id="sale-form"><div class="dialog-head"><div><h2>Record a sale</h2><p>Stock will be reduced automatically.</p></div><button type="button" class="close" data-close="sale-dialog">×</button></div><label>Product<select id="sale-product" required></select></label><div class="form-grid"><label>Quantity<input id="sale-qty" type="number" min="1" step="1" value="1" required></label><label>Unit selling price (EGP)<input id="sale-price" type="number" min="0.01" step="0.01" required></label></div><div class="dialog-actions"><button type="button" class="secondary" data-close="sale-dialog">Cancel</button><button class="primary" type="submit">Complete sale</button></div></form></dialog>
+<div id="toast" role="status" class="toast"></div>
+<script src="app.js"></script>
+</body></html>
